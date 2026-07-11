@@ -43,6 +43,8 @@ def get_conversations(user_id):
     connection.close()
 
     return conversations
+
+
 def save_message(conversation_id, role, content):
 
     connection = create_connection()
@@ -63,3 +65,25 @@ def save_message(conversation_id, role, content):
     connection.commit()
 
     connection.close()
+
+
+def get_messages(conversation_id):
+
+    connection = create_connection()
+    cursor = connection.cursor()
+
+    cursor.execute(
+        """
+        SELECT role, content
+        FROM messages
+        WHERE conversation_id = ?
+        ORDER BY id ASC
+        """,
+        (conversation_id,)
+    )
+
+    messages = cursor.fetchall()
+
+    connection.close()
+
+    return messages

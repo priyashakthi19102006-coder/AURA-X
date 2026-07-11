@@ -7,6 +7,7 @@ import ChatInput from "../components/chat/ChatInput";
 function Chat() {
   const [messages, setMessages] = useState([]);
   const [conversationId, setConversationId] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   return (
     <div className="h-screen bg-slate-950 text-white flex">
@@ -16,12 +17,16 @@ function Chat() {
       />
 
       <div className="flex flex-col flex-1">
-        <ChatMessages messages={messages} />
+        <ChatMessages
+          messages={messages}
+          loading={loading}
+        />
 
         <ChatInput
-          messages={messages}
           setMessages={setMessages}
           conversationId={conversationId}
+          loading={loading}
+          setLoading={setLoading}
         />
       </div>
     </div>

@@ -4,6 +4,7 @@ from services.conversation_service import (
     create_conversation,
     get_conversations,
     save_message,
+    get_messages,
 )
 
 chat = Blueprint("chat", __name__)
@@ -44,6 +45,35 @@ def conversations(user_id):
             }
             for conversation in conversation_list
         ]
+    })
+
+
+@chat.route("/messages/<int:conversation_id>", methods=["GET"])
+def messages(conversation_id):
+
+    message_list = get_messages(conversation_id)
+
+    formatted_messages = []
+
+    current_user_message = None
+
+    for role, content in message_list:
+
+        if role == "user":
+            current_user_message = content
+
+        elif role == "assistant":
+
+            formatted_messages.append({
+                "user": current_user_message,
+                "ai": content
+            })
+
+            current_user_message = None
+
+    return jsonify({
+        "success": True,
+        "messages": formatted_messages
     })
 
 
