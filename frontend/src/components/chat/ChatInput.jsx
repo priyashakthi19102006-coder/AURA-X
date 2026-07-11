@@ -1,11 +1,21 @@
 import { useState } from "react";
 import API from "../../services/api";
 
-function ChatInput({ messages, setMessages }) {
+function ChatInput({
+  messages,
+  setMessages,
+  conversationId,
+}) {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
   async function sendMessage() {
+
+    if (!conversationId) {
+      alert("Please create a new chat first.");
+      return;
+    }
+
     if (loading) return;
 
     if (!message.trim()) return;
@@ -18,6 +28,7 @@ function ChatInput({ messages, setMessages }) {
       setMessage("");
 
       const response = await API.post("/chat", {
+        conversation_id: conversationId,
         message: userMessage,
       });
 

@@ -23,15 +23,14 @@ function Login() {
     try {
       const response = await API.post("/login", formData);
 
-      alert(response.data.message);
-
       // Save logged-in user
       localStorage.setItem(
         "user",
         JSON.stringify(response.data.user)
       );
 
-      // Go to Dashboard
+      alert(response.data.message);
+
       navigate("/dashboard");
 
     } catch (error) {
