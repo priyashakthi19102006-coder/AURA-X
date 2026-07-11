@@ -58,6 +58,58 @@ def create_chat_table():
     connection.close()
 
 
+def create_conversations_table():
+
+    connection = create_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS conversations(
+
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+            user_id INTEGER NOT NULL,
+
+            title TEXT NOT NULL,
+
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+            FOREIGN KEY(user_id) REFERENCES users(id)
+
+        )
+    """)
+
+    connection.commit()
+    connection.close()
+
+
+def create_messages_table():
+
+    connection = create_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS messages(
+
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+            conversation_id INTEGER NOT NULL,
+
+            role TEXT NOT NULL,
+
+            content TEXT NOT NULL,
+
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+            FOREIGN KEY(conversation_id) REFERENCES conversations(id)
+
+        )
+    """)
+
+    connection.commit()
+    connection.close()
+
+
 def get_user_by_email(email):
     connection = create_connection()
     cursor = connection.cursor()

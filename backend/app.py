@@ -4,6 +4,8 @@ from flask_cors import CORS
 from database.database import (
     create_users_table,
     create_chat_table,
+    create_conversations_table,
+    create_messages_table,
 )
 from routes.chat import chat
 from routes.auth import auth
@@ -11,6 +13,8 @@ from routes.auth import auth
 app = Flask(__name__)
 create_users_table()
 create_chat_table()
+create_conversations_table()
+create_messages_table()
 
 CORS(app)
 app.register_blueprint(auth)

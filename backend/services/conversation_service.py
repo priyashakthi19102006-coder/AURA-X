@@ -1,0 +1,65 @@
+from database.database import create_connection
+
+
+def create_conversation(user_id, title):
+
+    connection = create_connection()
+    cursor = connection.cursor()
+
+    cursor.execute(
+        """
+        INSERT INTO conversations(user_id, title)
+        VALUES(?, ?)
+        """,
+        (user_id, title)
+    )
+
+    connection.commit()
+
+    conversation_id = cursor.lastrowid
+
+    connection.close()
+
+    return conversation_id
+
+
+def get_conversations(user_id):
+
+    connection = create_connection()
+    cursor = connection.cursor()
+
+    cursor.execute(
+        """
+        SELECT id, title
+        FROM conversations
+        WHERE user_id = ?
+        ORDER BY id DESC
+        """,
+        (user_id,)
+    )
+
+    conversations = cursor.fetchall()
+
+    connection.close()
+
+    return conversations
+def save_message(conversation_id, role, content):
+
+    connection = create_connection()
+    cursor = connection.cursor()
+
+    cursor.execute(
+        """
+        INSERT INTO messages(conversation_id, role, content)
+        VALUES(?,?,?)
+        """,
+        (
+            conversation_id,
+            role,
+            content
+        )
+    )
+
+    connection.commit()
+
+    connection.close()
