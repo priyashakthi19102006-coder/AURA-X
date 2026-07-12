@@ -27,9 +27,12 @@ function ChatInput({
 
       setMessage("");
 
+      const user = JSON.parse(localStorage.getItem("user"));
+
       const response = await API.post("/chat", {
-        conversation_id: conversationId,
-        message: userMessage,
+          conversation_id: conversationId,
+          user_id: user.id,
+          message: userMessage,
       });
 
       setMessages((previousMessages) => [

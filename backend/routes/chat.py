@@ -1,11 +1,15 @@
 from flask import Blueprint, request, jsonify
 
-from services.ai_service import generate_reply
+from services.ai_service import (
+    generate_reply,
+    generate_title,
+)
 from services.conversation_service import (
     create_conversation,
     get_conversations,
     save_message,
     get_ai_messages,
+    update_conversation_title,
 )
 
 chat = Blueprint("chat", __name__)
@@ -101,6 +105,27 @@ def ai_chat():
         "user",
         message
     )
+
+    # Automatically rename "New Chat" using the first message
+    conversation_list = get_conversations(data.get("user_id"))
+
+    current_conversation = next(
+        (
+            conversation
+            for conversation in conversation_list
+            if conversation[0] == conversation_id
+        ),
+        None,
+    )
+
+    if current_conversation and current_conversation[1] == "New Chat":
+
+        title = generate_title(message)
+
+        update_conversation_title(
+            conversation_id,
+            title
+        )
 
     # Load complete conversation history from SQLite
     messages = get_ai_messages(conversation_id)

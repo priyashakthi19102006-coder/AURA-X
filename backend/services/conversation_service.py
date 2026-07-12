@@ -113,3 +113,19 @@ def get_ai_messages(conversation_id):
     connection.close()
 
     return messages
+def update_conversation_title(conversation_id, title):
+
+    connection = create_connection()
+    cursor = connection.cursor()
+
+    cursor.execute(
+        """
+        UPDATE conversations
+        SET title = ?
+        WHERE id = ?
+        """,
+        (title, conversation_id)
+    )
+
+    connection.commit()
+    connection.close()
