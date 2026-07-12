@@ -87,3 +87,29 @@ def get_messages(conversation_id):
     connection.close()
 
     return messages
+def get_ai_messages(conversation_id):
+
+    connection = create_connection()
+    cursor = connection.cursor()
+
+    cursor.execute(
+        """
+        SELECT role, content
+        FROM messages
+        WHERE conversation_id = ?
+        ORDER BY id ASC
+        """,
+        (conversation_id,)
+    )
+
+    messages = [
+        {
+            "role": role,
+            "content": content
+        }
+        for role, content in cursor.fetchall()
+    ]
+
+    connection.close()
+
+    return messages

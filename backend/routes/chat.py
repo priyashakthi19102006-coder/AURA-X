@@ -1,15 +1,14 @@
 from flask import Blueprint, request, jsonify
+
 from services.ai_service import generate_reply
 from services.conversation_service import (
     create_conversation,
     get_conversations,
     save_message,
-    get_messages,
+    get_ai_messages,
 )
 
 chat = Blueprint("chat", __name__)
-
-conversation_history = []
 
 
 @chat.route("/conversation", methods=["POST"])
@@ -51,22 +50,21 @@ def conversations(user_id):
 @chat.route("/messages/<int:conversation_id>", methods=["GET"])
 def messages(conversation_id):
 
-    message_list = get_messages(conversation_id)
+    message_list = get_ai_messages(conversation_id)
 
     formatted_messages = []
-
     current_user_message = None
 
-    for role, content in message_list:
+    for message in message_list:
 
-        if role == "user":
-            current_user_message = content
+        if message["role"] == "user":
+            current_user_message = message["content"]
 
-        elif role == "assistant":
+        elif message["role"] == "assistant" and current_user_message is not None:
 
             formatted_messages.append({
                 "user": current_user_message,
-                "ai": content
+                "ai": message["content"]
             })
 
             current_user_message = None
@@ -80,31 +78,37 @@ def messages(conversation_id):
 @chat.route("/chat", methods=["POST"])
 def ai_chat():
 
-    global conversation_history
-
     data = request.get_json()
 
     conversation_id = data.get("conversation_id")
-    message = data.get("message", "")
+    message = data.get("message", "").strip()
 
-    conversation_history.append({
-        "role": "user",
-        "content": message
-    })
+    if not conversation_id:
+        return jsonify({
+            "success": False,
+            "message": "Conversation ID is required."
+        }), 400
 
+    if not message:
+        return jsonify({
+            "success": False,
+            "message": "Message cannot be empty."
+        }), 400
+
+    # Save user's message
     save_message(
         conversation_id,
         "user",
         message
     )
 
-    reply = generate_reply(conversation_history)
+    # Load complete conversation history from SQLite
+    messages = get_ai_messages(conversation_id)
 
-    conversation_history.append({
-        "role": "assistant",
-        "content": reply
-    })
+    # Generate AI reply
+    reply = generate_reply(messages)
 
+    # Save AI reply
     save_message(
         conversation_id,
         "assistant",
