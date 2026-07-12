@@ -4,17 +4,22 @@ from services.ai_service import (
     generate_reply,
     generate_title,
 )
+
 from services.conversation_service import (
     create_conversation,
     get_conversations,
     save_message,
     get_ai_messages,
     update_conversation_title,
+    rename_conversation,
 )
 
 chat = Blueprint("chat", __name__)
 
 
+# ----------------------------------------
+# Create New Conversation
+# ----------------------------------------
 @chat.route("/conversation", methods=["POST"])
 def new_conversation():
 
@@ -34,6 +39,36 @@ def new_conversation():
     })
 
 
+# ----------------------------------------
+# Rename Conversation
+# ----------------------------------------
+@chat.route("/conversation/<int:conversation_id>", methods=["PUT"])
+def rename_chat(conversation_id):
+
+    data = request.get_json()
+
+    new_title = data.get("title", "").strip()
+
+    if not new_title:
+        return jsonify({
+            "success": False,
+            "message": "Title cannot be empty."
+        }), 400
+
+    rename_conversation(
+        conversation_id,
+        new_title
+    )
+
+    return jsonify({
+        "success": True,
+        "message": "Conversation renamed successfully."
+    })
+
+
+# ----------------------------------------
+# Get All Conversations
+# ----------------------------------------
 @chat.route("/conversations/<int:user_id>", methods=["GET"])
 def conversations(user_id):
 
@@ -51,6 +86,9 @@ def conversations(user_id):
     })
 
 
+# ----------------------------------------
+# Get Messages
+# ----------------------------------------
 @chat.route("/messages/<int:conversation_id>", methods=["GET"])
 def messages(conversation_id):
 
@@ -64,7 +102,10 @@ def messages(conversation_id):
         if message["role"] == "user":
             current_user_message = message["content"]
 
-        elif message["role"] == "assistant" and current_user_message is not None:
+        elif (
+            message["role"] == "assistant"
+            and current_user_message is not None
+        ):
 
             formatted_messages.append({
                 "user": current_user_message,
@@ -79,12 +120,16 @@ def messages(conversation_id):
     })
 
 
+# ----------------------------------------
+# AI Chat
+# ----------------------------------------
 @chat.route("/chat", methods=["POST"])
 def ai_chat():
 
     data = request.get_json()
 
     conversation_id = data.get("conversation_id")
+    user_id = data.get("user_id")
     message = data.get("message", "").strip()
 
     if not conversation_id:
@@ -106,8 +151,8 @@ def ai_chat():
         message
     )
 
-    # Automatically rename "New Chat" using the first message
-    conversation_list = get_conversations(data.get("user_id"))
+    # Rename "New Chat" automatically
+    conversation_list = get_conversations(user_id)
 
     current_conversation = next(
         (
@@ -118,7 +163,10 @@ def ai_chat():
         None,
     )
 
-    if current_conversation and current_conversation[1] == "New Chat":
+    if (
+        current_conversation
+        and current_conversation[1] == "New Chat"
+    ):
 
         title = generate_title(message)
 
@@ -127,7 +175,7 @@ def ai_chat():
             title
         )
 
-    # Load complete conversation history from SQLite
+    # Load full conversation history
     messages = get_ai_messages(conversation_id)
 
     # Generate AI reply

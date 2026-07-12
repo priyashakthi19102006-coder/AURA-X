@@ -129,3 +129,19 @@ def update_conversation_title(conversation_id, title):
 
     connection.commit()
     connection.close()
+def rename_conversation(conversation_id, new_title):
+
+    connection = create_connection()
+    cursor = connection.cursor()
+
+    cursor.execute(
+        """
+        UPDATE conversations
+        SET title = ?
+        WHERE id = ?
+        """,
+        (new_title, conversation_id)
+    )
+
+    connection.commit()
+    connection.close()    
