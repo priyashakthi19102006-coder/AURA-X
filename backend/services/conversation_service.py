@@ -144,4 +144,31 @@ def rename_conversation(conversation_id, new_title):
     )
 
     connection.commit()
-    connection.close()    
+    connection.close()
+
+
+def delete_conversation(conversation_id):
+
+    connection = create_connection()
+    cursor = connection.cursor()
+
+    # Delete messages first
+    cursor.execute(
+        """
+        DELETE FROM messages
+        WHERE conversation_id = ?
+        """,
+        (conversation_id,)
+    )
+
+    # Delete conversation
+    cursor.execute(
+        """
+        DELETE FROM conversations
+        WHERE id = ?
+        """,
+        (conversation_id,)
+    )
+
+    connection.commit()
+    connection.close()

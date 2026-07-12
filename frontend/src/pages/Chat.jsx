@@ -12,6 +12,7 @@ function Chat() {
   return (
     <div className="h-screen bg-slate-950 text-white flex">
       <ChatSidebar
+        conversationId={conversationId}
         setConversationId={setConversationId}
         setMessages={setMessages}
       />

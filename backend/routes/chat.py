@@ -12,6 +12,7 @@ from services.conversation_service import (
     get_ai_messages,
     update_conversation_title,
     rename_conversation,
+    delete_conversation,
 )
 
 chat = Blueprint("chat", __name__)
@@ -63,6 +64,20 @@ def rename_chat(conversation_id):
     return jsonify({
         "success": True,
         "message": "Conversation renamed successfully."
+    })
+
+
+# ----------------------------------------
+# Delete Conversation
+# ----------------------------------------
+@chat.route("/conversation/<int:conversation_id>", methods=["DELETE"])
+def delete_chat(conversation_id):
+
+    delete_conversation(conversation_id)
+
+    return jsonify({
+        "success": True,
+        "message": "Conversation deleted."
     })
 
 
