@@ -40,11 +40,19 @@ function Dashboard() {
               </p>
             </div>
 
-            <div className="bg-slate-900 rounded-2xl p-6 hover:-translate-y-2 hover:shadow-2xl hover:shadow-violet-500/20 transition-all duration-300">
-              <h2 className="text-2xl font-bold">📄 Resume Builder</h2>
+            <div
+              onClick={() => navigate("/resume")}
+              className="bg-slate-900 rounded-2xl p-6 hover:-translate-y-2 hover:shadow-2xl hover:shadow-violet-500/20 transition-all duration-300 cursor-pointer"
+            >
+
+              <h2 className="text-2xl font-bold">
+                📄 Resume Builder
+              </h2>
+
               <p className="text-slate-400 mt-3">
                 Build an ATS-friendly resume.
               </p>
+
             </div>
 
             <div className="bg-slate-900 rounded-2xl p-6 hover:-translate-y-2 hover:shadow-2xl hover:shadow-violet-500/20 transition-all duration-300">

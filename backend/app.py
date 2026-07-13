@@ -9,8 +9,11 @@ from database.database import (
 )
 from routes.chat import chat
 from routes.auth import auth
+from routes.resume import resume
+
 
 app = Flask(__name__)
+
 create_users_table()
 create_chat_table()
 create_conversations_table()
@@ -19,6 +22,7 @@ create_messages_table()
 CORS(app)
 app.register_blueprint(auth)
 app.register_blueprint(chat)
+app.register_blueprint(resume)
 
 
 @app.route("/")

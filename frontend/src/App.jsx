@@ -7,6 +7,7 @@ import Dashboard from "./pages/Dashboard";
 import CreatorDashboard from "./pages/CreatorDashboard";
 import ProfileSelection from "./pages/ProfileSelection";
 import NotFound from "./pages/NotFound";
+import ResumeBuilder from "./pages/ResumeBuilder";
 
 function App() {
   return (
@@ -29,6 +30,11 @@ function App() {
         <Route path="/profile" element={<ProfileSelection />} />
 
         <Route path="*" element={<NotFound />} />
+
+        <Route
+          path="/resume"
+          element={<ResumeBuilder />}
+        />
 
       </Routes>
 
