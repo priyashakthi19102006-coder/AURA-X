@@ -30,9 +30,9 @@ function ChatSidebar({
 
       setConversations(response.data.conversations);
 
-    } catch (error) {
+    } catch {
 
-      console.log(error);
+      alert("Failed to load conversations.");
 
     }
 
@@ -77,9 +77,9 @@ function ChatSidebar({
 
       loadConversations();
 
-    } catch (error) {
+    } catch {
 
-      alert("Failed to create conversation");
+      alert("Failed to create conversation.");
 
     }
 
@@ -102,7 +102,7 @@ function ChatSidebar({
 
       loadConversations();
 
-    } catch (error) {
+    } catch {
 
       alert("Failed to delete conversation.");
 
@@ -126,7 +126,7 @@ function ChatSidebar({
       setEditingId(null);
       loadConversations();
 
-    } catch (error) {
+    } catch {
 
       alert("Failed to rename conversation.");
 
@@ -136,7 +136,11 @@ function ChatSidebar({
 
   useEffect(() => {
 
-    loadConversations();
+    const timerId = setTimeout(() => {
+      loadConversations();
+    }, 0);
+
+    return () => clearTimeout(timerId);
 
   }, []);
 

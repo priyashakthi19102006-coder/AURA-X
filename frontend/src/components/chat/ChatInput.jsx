@@ -2,7 +2,6 @@ import { useState } from "react";
 import API from "../../services/api";
 
 function ChatInput({
-  messages,
   setMessages,
   conversationId,
 }) {
@@ -42,7 +41,7 @@ function ChatInput({
           ai: response.data.reply,
         },
       ]);
-    } catch (error) {
+    } catch {
       alert("Failed to connect to AURA X");
     } finally {
       setLoading(false);

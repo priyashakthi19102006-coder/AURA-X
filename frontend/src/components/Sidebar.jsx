@@ -39,10 +39,10 @@ function Sidebar() {
         </Link>
 
         <Link
-          to="#"
+          to="/learning"
           className="block p-3 rounded-xl hover:bg-slate-800 transition"
         >
-          ❤️ Health Hub
+          🎓 Learning Hub
         </Link>
 
       </nav>
