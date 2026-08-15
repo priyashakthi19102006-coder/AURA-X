@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Virtual lab placeholder diagram</title>
+  <desc id="desc">A generic engineering lab block diagram placeholder.</desc>
+  <rect width="960" height="540" fill="#0f172a"/>
+  <rect x="80" y="80" width="220" height="120" rx="14" fill="#164e63" stroke="#67e8f9" stroke-width="4"/>
+  <rect x="370" y="80" width="220" height="120" rx="14" fill="#1e3a8a" stroke="#93c5fd" stroke-width="4"/>
+  <rect x="660" y="80" width="220" height="120" rx="14" fill="#14532d" stroke="#86efac" stroke-width="4"/>
+  <rect x="220" y="320" width="220" height="120" rx="14" fill="#581c87" stroke="#d8b4fe" stroke-width="4"/>
+  <rect x="520" y="320" width="220" height="120" rx="14" fill="#7c2d12" stroke="#fdba74" stroke-width="4"/>
+  <path d="M300 140h70M590 140h70M480 200v70M330 320l80-120M630 320l-80-120" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+  <text x="190" y="150" text-anchor="middle" fill="#ecfeff" font-family="Arial, sans-serif" font-size="28" font-weight="700">Input</text>
+  <text x="480" y="150" text-anchor="middle" fill="#eff6ff" font-family="Arial, sans-serif" font-size="28" font-weight="700">Controller</text>
+  <text x="770" y="150" text-anchor="middle" fill="#f0fdf4" font-family="Arial, sans-serif" font-size="28" font-weight="700">Output</text>
+  <text x="330" y="390" text-anchor="middle" fill="#faf5ff" font-family="Arial, sans-serif" font-size="28" font-weight="700">Measure</text>
+  <text x="630" y="390" text-anchor="middle" fill="#fff7ed" font-family="Arial, sans-serif" font-size="28" font-weight="700">Analyze</text>
+  <text x="480" y="500" text-anchor="middle" fill="#94a3b8" font-family="Arial, sans-serif" font-size="22">Placeholder asset - replace with department-specific media when available</text>
+</svg>

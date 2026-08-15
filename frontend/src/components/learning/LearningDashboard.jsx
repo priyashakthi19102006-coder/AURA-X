@@ -1,102 +1,64 @@
+import Card from "../ui/Card";
+import ProgressBar from "../ui/ProgressBar";
 import RoadmapCard from "./RoadmapCard";
 import QuizCard from "./QuizCard";
+
+const learningTracks = [
+  { title: "Python Programming", progress: 70, tone: "text-blue-300", badge: "PY" },
+  { title: "Machine Learning", progress: 35, tone: "text-emerald-300", badge: "ML" },
+  { title: "Data Structures", progress: 15, tone: "text-violet-300", badge: "DS" },
+];
 
 export default function LearningDashboard() {
   return (
     <div className="space-y-8">
-
-      {/* Continue Learning */}
-      <div>
-        <h2 className="text-2xl font-bold mb-4">
-          Continue Learning
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-          <div className="bg-slate-900 rounded-2xl p-6">
-            <h3 className="text-lg font-semibold">
-              Python Programming
-            </h3>
-
-            <div className="w-full bg-slate-700 rounded-full h-3 mt-4">
-              <div
-                className="bg-blue-500 h-3 rounded-full"
-                style={{ width: "70%" }}
-              />
-            </div>
-
-            <p className="mt-3 text-slate-400">
-              70% Complete
+      <section>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-cyan-300">
+              Learning Hub
             </p>
+            <h2 className="mt-2 text-3xl font-bold">Continue Learning</h2>
           </div>
-
-          <div className="bg-slate-900 rounded-2xl p-6">
-            <h3 className="text-lg font-semibold">
-              Machine Learning
-            </h3>
-
-            <div className="w-full bg-slate-700 rounded-full h-3 mt-4">
-              <div
-                className="bg-green-500 h-3 rounded-full"
-                style={{ width: "35%" }}
-              />
-            </div>
-
-            <p className="mt-3 text-slate-400">
-              35% Complete
-            </p>
-          </div>
-
-          <div className="bg-slate-900 rounded-2xl p-6">
-            <h3 className="text-lg font-semibold">
-              Data Structures
-            </h3>
-
-            <div className="w-full bg-slate-700 rounded-full h-3 mt-4">
-              <div
-                className="bg-purple-500 h-3 rounded-full"
-                style={{ width: "15%" }}
-              />
-            </div>
-
-            <p className="mt-3 text-slate-400">
-              15% Complete
-            </p>
-          </div>
-
-        </div>
-      </div>
-
-      {/* Daily Goal */}
-      <div className="bg-slate-900 rounded-2xl p-6">
-
-        <h2 className="text-2xl font-bold">
-          Today's Goal
-        </h2>
-
-        <p className="text-slate-400 mt-2">
-          Study for 2 Hours
-        </p>
-
-        <div className="w-full bg-slate-700 rounded-full h-4 mt-5">
-
-          <div
-            className="bg-yellow-500 h-4 rounded-full"
-            style={{ width: "40%" }}
-          />
-
+          <p className="max-w-xl text-sm text-slate-400">
+            Follow your AI-guided study path and keep every module moving.
+          </p>
         </div>
 
-        <p className="mt-3 text-slate-400">
-          48 Minutes Completed
-        </p>
+        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {learningTracks.map((track) => (
+            <Card key={track.title} className="group p-6">
+              <div className="flex items-center justify-between gap-4">
+                <span className={`grid h-12 w-12 place-items-center rounded-xl bg-white/[0.06] text-sm font-black ${track.tone}`}>
+                  {track.badge}
+                </span>
+                <span className="rounded-full bg-cyan-300/10 px-3 py-1 text-sm font-bold text-cyan-200">
+                  {track.progress}%
+                </span>
+              </div>
+              <h3 className="mt-5 text-lg font-semibold">{track.title}</h3>
+              <ProgressBar value={track.progress} className="mt-4" />
+              <p className="mt-3 text-slate-400">{track.progress}% Complete</p>
+            </Card>
+          ))}
+        </div>
+      </section>
 
-      </div>
+      <Card className="p-6">
+        <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h2 className="text-2xl font-bold">Today's Goal</h2>
+            <p className="mt-2 text-slate-400">Study for 2 Hours</p>
+          </div>
+          <div className="w-full md:max-w-xl">
+            <ProgressBar value={40} />
+            <p className="mt-3 text-slate-400">48 Minutes Completed</p>
+          </div>
+        </div>
+      </Card>
 
       <RoadmapCard />
-
       <QuizCard />
-
     </div>
   );
 }

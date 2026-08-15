@@ -1,5 +1,7 @@
 import { useState } from "react";
 import API from "../../services/api";
+import Button from "../ui/Button";
+import Card from "../ui/Card";
 import RoadmapTimeline from "./RoadmapTimeline";
 
 export default function RoadmapCard() {
@@ -31,18 +33,23 @@ export default function RoadmapCard() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-slate-900 rounded-2xl p-8 shadow-lg space-y-4">
-        <h2 className="text-2xl font-bold">Learning Roadmap</h2>
+      <Card className="space-y-4 p-8">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-cyan-300">
+            AI Planner
+          </p>
+          <h2 className="mt-2 text-2xl font-bold">Learning Roadmap</h2>
+        </div>
 
         <input
-          className="w-full p-3 rounded-xl bg-slate-800"
+          className="w-full rounded-xl border border-white/10 bg-slate-800/90 p-3 text-white outline-none transition focus:border-cyan-300/60 focus:ring-2 focus:ring-cyan-300/15"
           placeholder="Enter your career goal..."
           value={goal}
           onChange={(event) => setGoal(event.target.value)}
         />
 
         <select
-          className="w-full p-3 rounded-xl bg-slate-800"
+          className="w-full rounded-xl border border-white/10 bg-slate-800/90 p-3 text-white outline-none transition focus:border-cyan-300/60 focus:ring-2 focus:ring-cyan-300/15"
           value={level}
           onChange={(event) => setLevel(event.target.value)}
         >
@@ -52,20 +59,19 @@ export default function RoadmapCard() {
         </select>
 
         <input
-          className="w-full p-3 rounded-xl bg-slate-800"
+          className="w-full rounded-xl border border-white/10 bg-slate-800/90 p-3 text-white outline-none transition focus:border-cyan-300/60 focus:ring-2 focus:ring-cyan-300/15"
           placeholder="Study time (for example, 10 hours per week)"
           value={studyTime}
           onChange={(event) => setStudyTime(event.target.value)}
         />
 
-        <button
+        <Button
           onClick={generateRoadmap}
           disabled={loading}
-          className="bg-blue-600 px-6 py-3 rounded-xl disabled:bg-slate-700"
         >
           {loading ? "Generating Roadmap..." : "Generate Roadmap"}
-        </button>
-      </div>
+        </Button>
+      </Card>
 
       {roadmap && <RoadmapTimeline roadmap={roadmap} />}
     </div>

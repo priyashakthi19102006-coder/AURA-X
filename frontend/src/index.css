@@ -11,3 +11,728 @@ body{
   color:white;
   font-family:Poppins,sans-serif;
 }
+
+html {
+  background: #020617;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 3px;
+}
+
+.aura-page {
+  animation: auraPageIn 220ms ease-out both;
+}
+
+.aura-card {
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 50px rgba(2, 6, 23, 0.28);
+}
+
+.aura-card:hover {
+  transform: translateY(-3px);
+}
+
+.aura-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(34, 211, 238, 0.24), transparent 28%),
+    radial-gradient(circle at 82% 18%, rgba(139, 92, 246, 0.28), transparent 30%),
+    linear-gradient(135deg, #111827 0%, #312e81 48%, #0f172a 100%);
+}
+
+.aura-hero::before,
+.aura-hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.aura-hero::before {
+  inset: -40% auto auto 58%;
+  width: 360px;
+  height: 360px;
+  background: rgba(34, 211, 238, 0.16);
+  filter: blur(28px);
+  animation: auraFloat 12s ease-in-out infinite;
+}
+
+.aura-hero::after {
+  inset: auto 8% -35% auto;
+  width: 280px;
+  height: 280px;
+  background: rgba(168, 85, 247, 0.18);
+  filter: blur(36px);
+  animation: auraFloat 14s ease-in-out infinite reverse;
+}
+
+.aura-gradient-text {
+  background: linear-gradient(90deg, #ffffff, #a5b4fc, #67e8f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.aura-glow-dot {
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.78);
+  animation: auraPulse 2.4s ease-in-out infinite;
+}
+
+.dashboard-hero {
+  isolation: isolate;
+}
+
+.dashboard-hero::before {
+  animation-duration: 16s;
+}
+
+.quick-action-card {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.08), transparent 28%),
+    linear-gradient(145deg, rgba(15, 23, 42, 0.94), rgba(15, 23, 42, 0.72));
+  box-shadow: 0 22px 55px rgba(2, 6, 23, 0.36);
+}
+
+.quick-action-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.55), rgba(34, 211, 238, 0.45), transparent 62%);
+  transition: opacity 300ms ease;
+}
+
+.quick-action-card:hover {
+  transform: translateY(-4px) scale(1.012);
+}
+
+.quick-action-card:hover::before {
+  opacity: 1;
+}
+
+.quick-action-edge {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(circle at 76% 22%, var(--quick-glow), transparent 34%);
+  opacity: 0.58;
+}
+
+.quick-action-icon-shell {
+  position: relative;
+  display: grid;
+  width: 4.25rem;
+  height: 4.25rem;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1.35rem;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.28), transparent 28%),
+    linear-gradient(135deg, var(--quick-from), var(--quick-to));
+  box-shadow: 0 16px 38px var(--quick-shadow);
+  transition: transform 280ms ease, box-shadow 280ms ease;
+}
+
+.quick-action-icon {
+  position: relative;
+  z-index: 2;
+  font-size: 2rem;
+  line-height: 1;
+  animation: quickIconFloat 4.6s ease-in-out infinite;
+}
+
+.quick-action-card:hover .quick-action-icon-shell {
+  box-shadow: 0 18px 42px var(--quick-shadow), 0 0 28px var(--quick-glow);
+  transform: translateY(-2px) scale(1.04);
+}
+
+.quick-action-card:hover .quick-action-icon {
+  animation: quickIconHover 720ms ease both;
+}
+
+.quick-action-ai,
+.quick-action-cover {
+  --quick-from: rgba(124, 58, 237, 0.88);
+  --quick-to: rgba(34, 211, 238, 0.78);
+  --quick-shadow: rgba(34, 211, 238, 0.22);
+  --quick-glow: rgba(34, 211, 238, 0.2);
+}
+
+.quick-action-resume,
+.quick-action-learning {
+  --quick-from: rgba(59, 130, 246, 0.86);
+  --quick-to: rgba(16, 185, 129, 0.68);
+  --quick-shadow: rgba(45, 212, 191, 0.18);
+  --quick-glow: rgba(45, 212, 191, 0.18);
+}
+
+.quick-action-interview {
+  --quick-from: rgba(168, 85, 247, 0.86);
+  --quick-to: rgba(244, 114, 182, 0.62);
+  --quick-shadow: rgba(217, 70, 239, 0.2);
+  --quick-glow: rgba(244, 114, 182, 0.18);
+}
+
+.quick-action-match {
+  --quick-from: rgba(245, 158, 11, 0.82);
+  --quick-to: rgba(59, 130, 246, 0.7);
+  --quick-shadow: rgba(245, 158, 11, 0.18);
+  --quick-glow: rgba(251, 191, 36, 0.18);
+}
+
+.quick-action-lab {
+  --quick-from: rgba(20, 184, 166, 0.82);
+  --quick-to: rgba(99, 102, 241, 0.75);
+  --quick-shadow: rgba(20, 184, 166, 0.2);
+  --quick-glow: rgba(45, 212, 191, 0.22);
+}
+
+.quick-action-bubble,
+.quick-action-wave,
+.quick-action-ring {
+  position: absolute;
+  pointer-events: none;
+}
+
+.quick-action-bubble {
+  bottom: 0.75rem;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background: rgba(207, 250, 254, 0.86);
+  opacity: 0.78;
+  animation: labBubble 2.8s ease-in-out infinite;
+}
+
+.bubble-one {
+  left: 1rem;
+}
+
+.bubble-two {
+  right: 1.1rem;
+  animation-delay: 500ms;
+}
+
+.quick-action-wave {
+  inset: 0.72rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  opacity: 0;
+}
+
+.quick-action-card:hover .quick-action-wave {
+  animation: soundWave 900ms ease-out infinite;
+}
+
+.quick-action-ring {
+  inset: 0.52rem;
+  border-top: 2px solid rgba(255, 255, 255, 0.65);
+  border-right: 2px solid transparent;
+  border-radius: 999px;
+  animation: actionRingSpin 7s linear infinite;
+}
+
+.aura-shake-once {
+  animation: auraBell 700ms ease-in-out 1;
+}
+
+.aura-dropdown {
+  animation: auraDropdownIn 180ms ease-out both;
+}
+
+.aura-surface-grid {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.auth-shell {
+  position: relative;
+  background:
+    radial-gradient(circle at 15% 18%, rgba(124, 58, 237, 0.2), transparent 28%),
+    radial-gradient(circle at 85% 76%, rgba(34, 211, 238, 0.16), transparent 30%),
+    linear-gradient(135deg, #020617 0%, #0f172a 52%, #111827 100%);
+}
+
+.auth-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(120deg, transparent 0 40%, rgba(125, 211, 252, 0.05) 50%, transparent 62%),
+    radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.06), transparent 24%);
+  animation: authAmbientShift 18s ease-in-out infinite;
+}
+
+.auth-card {
+  animation: authCardIn 360ms ease-out both;
+  position: relative;
+  isolation: isolate;
+}
+
+.auth-card::before,
+.auth-showcase::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.34), rgba(59, 130, 246, 0.24), rgba(34, 211, 238, 0.32));
+  opacity: 0.64;
+}
+
+.auth-showcase {
+  isolation: isolate;
+}
+
+.auth-showcase::after {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  z-index: -1;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.12), transparent 65%);
+  filter: blur(22px);
+  animation: authShowcaseGlow 10s ease-in-out infinite;
+}
+
+.auth-panel {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translate3d(-18px, 12px, 0);
+  filter: blur(8px);
+  pointer-events: none;
+  transition:
+    max-height 520ms ease,
+    opacity 420ms ease,
+    transform 520ms ease,
+    filter 420ms ease;
+}
+
+.auth-panel-active {
+  max-height: 760px;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+  pointer-events: auto;
+}
+
+.developer-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.developer-card::before {
+  content: "";
+  position: absolute;
+  inset: auto -18% -42% 18%;
+  height: 8rem;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.14);
+  filter: blur(28px);
+}
+
+.developer-avatar {
+  position: relative;
+  display: grid;
+  width: 7.25rem;
+  height: 7.25rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 999px;
+  background:
+    linear-gradient(#020617, #020617) padding-box,
+    conic-gradient(from 0deg, #67e8f9, #a78bfa, #38bdf8, #67e8f9) border-box;
+  border: 3px solid transparent;
+  color: white;
+  font-size: 3rem;
+  font-weight: 900;
+  box-shadow: 0 0 42px rgba(34, 211, 238, 0.22);
+  animation: avatarGlow 5s ease-in-out infinite;
+}
+
+.developer-avatar::after {
+  content: "";
+  position: absolute;
+  inset: -0.65rem;
+  border: 1px solid rgba(103, 232, 249, 0.28);
+  border-radius: inherit;
+  animation: authRingSpin 14s linear infinite;
+}
+
+.developer-orbit {
+  position: absolute;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #a5f3fc;
+  font-size: 0.62rem;
+  font-weight: 900;
+}
+
+.orbit-one {
+  right: -0.35rem;
+  top: 0.4rem;
+  animation: orbitNodeOne 8s ease-in-out infinite;
+}
+
+.orbit-two {
+  bottom: 0.1rem;
+  left: -0.35rem;
+  animation: orbitNodeTwo 9s ease-in-out infinite;
+}
+
+.tech-chip,
+.build-card {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.055);
+  color: #e2e8f0;
+  transition: transform 220ms ease, border-color 220ms ease, background 220ms ease, box-shadow 220ms ease;
+}
+
+.tech-chip {
+  border-radius: 999px;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.build-card {
+  border-radius: 1rem;
+  padding: 0.85rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.tech-chip:hover,
+.build-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(103, 232, 249, 0.36);
+  background: rgba(34, 211, 238, 0.09);
+  box-shadow: 0 12px 28px rgba(8, 145, 178, 0.12);
+}
+
+.auth-orb {
+  animation: authOrbPulse 4.5s ease-in-out infinite;
+}
+
+.auth-orb-ring {
+  animation: authRingSpin 16s linear infinite;
+}
+
+.auth-orb-ring-reverse {
+  animation-direction: reverse;
+  animation-duration: 22s;
+}
+
+.auth-float-card {
+  animation: authFloat 5.6s ease-in-out infinite;
+}
+
+.auth-success-pill {
+  animation: authSuccessPop 260ms ease-out both;
+}
+
+.auth-shake {
+  animation: authShake 320ms ease-in-out both;
+}
+
+@keyframes authCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes quickIconFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes quickIconHover {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-5px) scale(1.1);
+  }
+}
+
+@keyframes labBubble {
+  0%,
+  100% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateY(-1.7rem) scale(1);
+    opacity: 0.85;
+  }
+}
+
+@keyframes soundWave {
+  from {
+    transform: scale(0.74);
+    opacity: 0.54;
+  }
+  to {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes actionRingSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes authAmbientShift {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: translateX(-2%);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(2%);
+  }
+}
+
+@keyframes authShowcaseGlow {
+  0%,
+  100% {
+    transform: translate3d(-10px, 0, 0) scale(1);
+    opacity: 0.62;
+  }
+  50% {
+    transform: translate3d(14px, -10px, 0) scale(1.08);
+    opacity: 0.88;
+  }
+}
+
+@keyframes avatarGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 36px rgba(34, 211, 238, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 54px rgba(167, 139, 250, 0.28);
+  }
+}
+
+@keyframes orbitNodeOne {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-0.65rem, 5.75rem, 0);
+  }
+}
+
+@keyframes orbitNodeTwo {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(6.1rem, -5.35rem, 0);
+  }
+}
+
+@keyframes authOrbPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 54px rgba(34, 211, 238, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 86px rgba(139, 92, 246, 0.38);
+  }
+}
+
+@keyframes authRingSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes authFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes authSuccessPop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes authShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes auraPageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes auraFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-18px, 12px, 0);
+  }
+}
+
+@keyframes auraPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+
+@keyframes auraBell {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(8deg);
+  }
+  40% {
+    transform: rotate(-7deg);
+  }
+  60% {
+    transform: rotate(5deg);
+  }
+  80% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes auraDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .aura-card:hover {
+    transform: none;
+  }
+
+  .auth-orb,
+  .auth-orb-ring,
+  .auth-float-card,
+  .auth-card,
+  .auth-shell::after,
+  .auth-showcase::after,
+  .auth-panel,
+  .quick-action-icon,
+  .quick-action-bubble,
+  .quick-action-wave,
+  .quick-action-ring,
+  .developer-avatar,
+  .developer-avatar::after,
+  .developer-orbit,
+  .auth-success-pill,
+  .auth-shake {
+    animation: none !important;
+  }
+
+  .auth-panel {
+    transition: none !important;
+  }
+}

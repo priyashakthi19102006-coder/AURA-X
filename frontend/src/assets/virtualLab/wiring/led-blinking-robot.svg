@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">LED Blinking Robot Wiring Diagram</title>
+  <desc id="desc">Arduino UNO connected to a breadboard, resistor, and LED for a blinking circuit.</desc>
+  <rect width="960" height="540" fill="#0f172a" rx="24"/>
+  <rect x="60" y="70" width="320" height="400" rx="28" fill="#1e293b" stroke="#38bdf8" stroke-width="4"/>
+  <text x="220" y="120" text-anchor="middle" fill="#e2e8f0" font-size="30" font-family="Arial, sans-serif" font-weight="700">Arduino UNO</text>
+  <rect x="110" y="170" width="220" height="210" rx="18" fill="#0f766e" opacity="0.9"/>
+  <text x="220" y="245" text-anchor="middle" fill="#ecfeff" font-size="24" font-family="Arial, sans-serif">Microcontroller</text>
+  <circle cx="340" cy="180" r="12" fill="#f97316"/>
+  <text x="300" y="183" text-anchor="end" fill="#cbd5e1" font-size="20" font-family="Arial, sans-serif">D13</text>
+  <circle cx="340" cy="235" r="12" fill="#22c55e"/>
+  <text x="300" y="238" text-anchor="end" fill="#cbd5e1" font-size="20" font-family="Arial, sans-serif">GND</text>
+  <rect x="510" y="110" width="320" height="320" rx="24" fill="#1e293b" stroke="#94a3b8" stroke-width="4"/>
+  <text x="670" y="155" text-anchor="middle" fill="#e2e8f0" font-size="28" font-family="Arial, sans-serif" font-weight="700">Breadboard</text>
+  <line x1="540" y1="200" x2="800" y2="200" stroke="#475569" stroke-width="4"/>
+  <line x1="540" y1="260" x2="800" y2="260" stroke="#475569" stroke-width="4"/>
+  <line x1="540" y1="320" x2="800" y2="320" stroke="#475569" stroke-width="4"/>
+  <circle cx="650" cy="260" r="18" fill="#ef4444"/>
+  <rect x="600" y="296" width="96" height="18" rx="9" fill="#fbbf24"/>
+  <text x="648" y="292" text-anchor="middle" fill="#f8fafc" font-size="18" font-family="Arial, sans-serif">220R</text>
+  <line x1="352" y1="180" x2="540" y2="180" stroke="#f97316" stroke-width="6"/>
+  <line x1="540" y1="180" x2="540" y2="260" stroke="#f97316" stroke-width="6"/>
+  <line x1="352" y1="235" x2="540" y2="235" stroke="#22c55e" stroke-width="6"/>
+  <line x1="540" y1="235" x2="540" y2="320" stroke="#22c55e" stroke-width="6"/>
+  <line x1="540" y1="260" x2="600" y2="260" stroke="#f97316" stroke-width="6"/>
+  <line x1="696" y1="305" x2="780" y2="305" stroke="#fbbf24" stroke-width="6"/>
+  <line x1="780" y1="305" x2="780" y2="260" stroke="#fbbf24" stroke-width="6"/>
+  <line x1="650" y1="278" x2="650" y2="320" stroke="#22c55e" stroke-width="6"/>
+  <text x="670" y="470" text-anchor="middle" fill="#cbd5e1" font-size="24" font-family="Arial, sans-serif">D13 to resistor to LED anode, LED cathode to GND</text>
+</svg>

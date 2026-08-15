@@ -1,51 +1,8 @@
 import React from "react";
+import roboticsExperiments from "../../data/virtualLab/roboticsExperiments";
+import ExperimentCard from "../../components/virtualLab/ExperimentCard";
 
 export default function RoboticsLab() {
-
-    const beginner = [
-        {
-            title: "LED Blinking Robot",
-            duration: "20 mins"
-        },
-        {
-            title: "Line Follower Robot",
-            duration: "30 mins"
-        },
-        {
-            title: "Obstacle Avoidance Robot",
-            duration: "40 mins"
-        }
-    ];
-
-    const intermediate = [
-        {
-            title: "Servo Motor Control",
-            duration: "35 mins"
-        },
-        {
-            title: "Bluetooth Robot",
-            duration: "45 mins"
-        },
-        {
-            title: "Robotic Arm",
-            duration: "60 mins"
-        }
-    ];
-
-    const advanced = [
-        {
-            title: "ROS Navigation",
-            duration: "90 mins"
-        },
-        {
-            title: "SLAM Robot",
-            duration: "120 mins"
-        },
-        {
-            title: "AI Vision Robot",
-            duration: "150 mins"
-        }
-    ];
 
     return (
 
@@ -66,7 +23,6 @@ export default function RoboticsLab() {
             <input
 
                 className="w-full mt-8 p-4 rounded-xl bg-slate-800"
-
                 placeholder="Search Robotics Experiments..."
 
             />
@@ -75,7 +31,7 @@ export default function RoboticsLab() {
 
                 title="⭐ Beginner"
 
-                experiments={beginner}
+                experiments={roboticsExperiments.beginner}
 
             />
 
@@ -83,7 +39,7 @@ export default function RoboticsLab() {
 
                 title="⭐⭐ Intermediate"
 
-                experiments={intermediate}
+                experiments={roboticsExperiments.intermediate}
 
             />
 
@@ -91,7 +47,7 @@ export default function RoboticsLab() {
 
                 title="⭐⭐⭐ Advanced"
 
-                experiments={advanced}
+                experiments={roboticsExperiments.advanced}
 
             />
 
@@ -121,61 +77,16 @@ function ExperimentSection({
 
             <div className="grid md:grid-cols-3 gap-6">
 
-                {experiments.map((exp,index)=>(
+                {experiments.map((exp) => (
 
-                    <div
-
-                        key={index}
-
-                        className="bg-slate-800 rounded-2xl p-6 hover:bg-slate-700 transition"
-
-                    >
-
-                        <h3 className="text-xl font-bold">
-
-                            {exp.title}
-
-                        </h3>
-
-                        <p className="text-gray-400 mt-2">
-
-                            Duration : {exp.duration}
-
-                        </p>
-
-                        <div className="mt-6 flex gap-2 flex-wrap">
-
-                            <span className="bg-blue-600 px-3 py-1 rounded-full text-sm">
-
-                                Theory
-
-                            </span>
-
-                            <span className="bg-green-600 px-3 py-1 rounded-full text-sm">
-
-                                Simulation
-
-                            </span>
-
-                            <span className="bg-purple-600 px-3 py-1 rounded-full text-sm">
-
-                                AI Viva
-
-                            </span>
-
-                        </div>
-
-                        <button
-
-                            className="mt-6 w-full bg-blue-600 py-3 rounded-xl hover:bg-blue-700"
-
-                        >
-
-                            Start Experiment
-
-                        </button>
-
-                    </div>
+                    <ExperimentCard
+                        key={exp.id}
+                        title={exp.title}
+                        duration={exp.duration}
+                        level={exp.level}
+                        department="robotics"
+                        experimentId={exp.id}
+                    />
 
                 ))}
 

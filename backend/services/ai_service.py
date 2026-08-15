@@ -2,6 +2,55 @@ import ollama
 import json
 
 
+class AIServiceError(Exception):
+    """Raised when the local AI service cannot produce a usable response."""
+
+
+def _message_content(response):
+    return response.get("message", {}).get("content", "")
+
+
+def _extract_json_text(content):
+    text = (content or "").strip()
+
+    if text.startswith("```"):
+        lines = text.splitlines()
+        if lines and lines[0].strip().startswith("```"):
+            lines = lines[1:]
+        if lines and lines[-1].strip().startswith("```"):
+            lines = lines[:-1]
+        text = "\n".join(lines).strip()
+
+    start = min(
+        [index for index in [text.find("{"), text.find("[")] if index != -1],
+        default=-1,
+    )
+
+    if start == -1:
+        raise AIServiceError("AI response did not include JSON.")
+
+    opener = text[start]
+    closer = "}" if opener == "{" else "]"
+    end = text.rfind(closer)
+
+    if end == -1 or end <= start:
+        raise AIServiceError("AI response JSON was incomplete.")
+
+    return text[start:end + 1]
+
+
+def _parse_json_response(content, expected_type=dict):
+    try:
+        parsed = json.loads(_extract_json_text(content))
+    except (TypeError, json.JSONDecodeError) as error:
+        raise AIServiceError("AI response could not be parsed as JSON.") from error
+
+    if expected_type and not isinstance(parsed, expected_type):
+        raise AIServiceError("AI response had an unexpected JSON shape.")
+
+    return parsed
+
+
 SYSTEM_PROMPT = """
 You are AURA X.
 
@@ -30,7 +79,26 @@ def generate_reply(messages):
         ]
     )
 
-    return response["message"]["content"]
+    return _message_content(response)
+
+
+def generate_experiment_reply(prompt):
+
+    response = ollama.chat(
+        model="qwen2.5:3b",
+        messages=[
+            {
+                "role": "system",
+                "content": "You are AURA X AI Lab Instructor."
+            },
+            {
+                "role": "user",
+                "content": prompt
+            }
+        ]
+    )
+
+    return _message_content(response)
 
 
 def generate_title(first_message):
@@ -53,7 +121,7 @@ def generate_title(first_message):
         ]
     )
 
-    return response["message"]["content"].strip()
+    return _message_content(response).strip()
 
 
 def analyze_resume(resume_text):
@@ -106,7 +174,15 @@ Resume:
         ]
     )
 
-    return response["message"]["content"]
+    analysis = _parse_json_response(_message_content(response), dict)
+
+    return json.dumps({
+        "ats_score": analysis.get("ats_score", 0),
+        "strengths": analysis.get("strengths", []),
+        "weaknesses": analysis.get("weaknesses", []),
+        "missing_skills": analysis.get("missing_skills", []),
+        "suggestions": analysis.get("suggestions", []),
+    })
 
 
 def optimize_resume(resume_text):
@@ -129,6 +205,25 @@ Example:
         "Used stronger action verbs",
         "Better formatting",
         "Improved readability"
+    ],
+    "keyword_analysis":[
+        "Relevant technical keywords are present but need stronger placement"
+    ],
+    "missing_keywords":[
+        "SQL",
+        "React"
+    ],
+    "formatting_issues":[
+        "Use consistent section headings"
+    ],
+    "section_recommendations":[
+        "Add measurable impact to project bullets"
+    ],
+    "bullet_suggestions":[
+        "Built an AI learning module using React and Flask"
+    ],
+    "skills_recommendations":[
+        "Group programming languages, frameworks and tools"
     ]
 }}
 
@@ -151,11 +246,23 @@ Resume:
         ]
     )
 
-    import json
+    result = _parse_json_response(_message_content(response), dict)
 
-    return json.loads(
-        response["message"]["content"]
-    )
+    optimized_resume = result.get("optimized_resume", "").strip()
+
+    if not optimized_resume:
+        raise AIServiceError("AI response did not include an optimized resume.")
+
+    return {
+        "optimized_resume": optimized_resume,
+        "improvements": result.get("improvements", []),
+        "keyword_analysis": result.get("keyword_analysis", []),
+        "missing_keywords": result.get("missing_keywords", []),
+        "formatting_issues": result.get("formatting_issues", []),
+        "section_recommendations": result.get("section_recommendations", []),
+        "bullet_suggestions": result.get("bullet_suggestions", []),
+        "skills_recommendations": result.get("skills_recommendations", []),
+    }
 
 
 def generate_interview_questions(
@@ -210,7 +317,7 @@ Resume:
         ]
     )
 
-    return json.loads(response["message"]["content"])
+    return _parse_json_response(_message_content(response), list)
 
 
 def evaluate_interview_answer(question, answer):
@@ -260,7 +367,7 @@ Candidate Answer:
         ]
     )
 
-    return json.loads(response["message"]["content"])
+    return _parse_json_response(_message_content(response), dict)
 
 
 def generate_interview_report(
@@ -325,9 +432,7 @@ Example:
         ]
     )
 
-    return json.loads(
-        response["message"]["content"]
-    )
+    return _parse_json_response(_message_content(response), dict)
 def match_resume_to_job(resume_text, job_description):
 
     prompt = f"""
@@ -383,9 +488,18 @@ Job Description:
         ]
     )
 
-    return json.loads(
-        response["message"]["content"]
-    )
+    result = _parse_json_response(_message_content(response), dict)
+
+    return {
+        "match_score": result.get("match_score", 0),
+        "matched_skills": result.get("matched_skills", []),
+        "missing_skills": result.get("missing_skills", []),
+        "experience_match": result.get("experience_match", ""),
+        "keyword_match": result.get("keyword_match", ""),
+        "recommended_skills": result.get("recommended_skills", []),
+        "resume_improvements": result.get("resume_improvements", []),
+        "suggestions": result.get("suggestions", []),
+    }
 def generate_cover_letter(
     resume_text,
     job_description,
@@ -439,4 +553,4 @@ Job Description:
         ]
     )
 
-    return response["message"]["content"]    
+    return _message_content(response).strip()

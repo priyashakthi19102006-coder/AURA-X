@@ -14,50 +14,61 @@ function ResumeBuilder() {
 
     return (
 
-        <div className="min-h-screen bg-slate-950 text-white p-10">
+        <main className="aura-page min-h-screen bg-slate-950 px-5 py-8 text-white md:px-10">
 
-            <h1 className="text-5xl font-bold mb-3">
-                AI Resume Builder
-            </h1>
+            <section className="mx-auto max-w-7xl">
+                <div className="aura-hero rounded-3xl border border-white/10 p-7 shadow-2xl shadow-slate-950/40 md:p-10">
+                    <p className="text-sm font-bold uppercase tracking-[0.22em] text-cyan-300">
+                        Career Intelligence
+                    </p>
+                    <h1 className="mt-3 text-4xl font-black md:text-5xl">
+                        AI Resume Builder
+                    </h1>
 
-            <p className="text-slate-400 mb-10">
-                Upload your resume and let AURA X analyze it.
-            </p>
+                    <p className="mt-3 max-w-2xl text-slate-300">
+                        Upload your resume, review ATS insights, and generate practical improvements with AURA X.
+                    </p>
+                </div>
 
-            <UploadCard
-                setAnalysis={setAnalysis}
-                setResumeText={setResumeText}
-            />
+                <div className="mt-10">
+                    <UploadCard
+                        setAnalysis={setAnalysis}
+                        setResumeText={setResumeText}
+                    />
+                </div>
 
-            <div className="flex justify-center mt-6">
+                <div className="mt-6 flex flex-col justify-center gap-4 sm:flex-row">
 
-                <button
-                    onClick={() => navigate("/resume-history")}
-                    className="bg-violet-600 hover:bg-violet-700 px-6 py-3 rounded-xl"
-                >
-                    📄 View Resume History
-                </button>
+                    <button
+                        type="button"
+                        onClick={() => navigate("/resume-history")}
+                        className="rounded-2xl border border-white/10 bg-white/[0.06] px-6 py-3 font-bold text-cyan-100 transition hover:-translate-y-0.5 hover:border-cyan-300/35 hover:bg-white/[0.1] active:scale-[0.98]"
+                    >
+                        View Resume History
+                    </button>
 
-                <button
-                    onClick={() => navigate("/job-match")}
-                    className="ml-4 bg-emerald-600 hover:bg-emerald-700 px-6 py-3 rounded-xl"
-                >
-                    🎯 Job Match Analyzer
-                </button>
+                    <button
+                        type="button"
+                        onClick={() => navigate("/job-match")}
+                        className="rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 px-6 py-3 font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-cyan-500/20 active:scale-[0.98]"
+                    >
+                        Job Match Analyzer
+                    </button>
 
-            </div>
+                </div>
 
-            <ResumeAnalysis analysis={analysis} />
+                <ResumeAnalysis analysis={analysis} />
 
-            {resumeText && (
+                {resumeText && (
 
-                <ResumeOptimizer
-                    resumeText={resumeText}
-                />
+                    <ResumeOptimizer
+                        resumeText={resumeText}
+                    />
 
-            )}
+                )}
+            </section>
 
-        </div>
+        </main>
 
     );
 

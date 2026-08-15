@@ -17,14 +17,16 @@ import CoverLetter from "./pages/CoverLetter";
 import LearningHub from "./pages/LearningHub";
 import QuizPage from "./pages/QuizPage";
 import VirtualLab from "./pages/VirtualLab";
-import RoboticsLab from "./pages/virtualLab/RoboticsLab";
+import DepartmentExperiments from "./pages/virtualLab/DepartmentExperiments";
+import ExperimentWorkspace from "./pages/virtualLab/ExperimentWorkspace";
+import InstructorDashboard from "./pages/virtualLab/InstructorDashboard";
+import StudentAnalytics from "./pages/virtualLab/StudentAnalytics";
+import CertificateVerification from "./pages/virtualLab/CertificateVerification";
 
 function App() {
   return (
     <BrowserRouter>
-
       <Routes>
-
         <Route path="/" element={<Landing />} />
 
         <Route path="/login" element={<Login />} />
@@ -43,55 +45,29 @@ function App() {
 
         <Route path="/quiz" element={<QuizPage />} />
 
+        <Route path="/resume" element={<ResumeBuilder />} />
+        <Route
+          path="/virtual-lab/experiment/:department/:experimentId"
+          element={<ExperimentWorkspace />}
+        />
+
+        <Route path="/resume-history" element={<ResumeHistory />} />
+
+        <Route path="/resume/:id" element={<ViewResume />} />
+
+        <Route path="/interview" element={<MockInterview />} />
+
+        <Route path="/interview-history" element={<InterviewHistory />} />
+
+        <Route path="/job-match" element={<JobMatch />} />
+        <Route path="/cover-letter" element={<CoverLetter />} />
+        <Route path="/virtual-lab" element={<VirtualLab />} />
+        <Route path="/virtual-lab/instructor" element={<InstructorDashboard />} />
+        <Route path="/virtual-lab/analytics" element={<StudentAnalytics />} />
+        <Route path="/virtual-lab/:department" element={<DepartmentExperiments />} />
+        <Route path="/verify/certificate/:certificateId" element={<CertificateVerification />} />
         <Route path="*" element={<NotFound />} />
-
-        <Route
-          path="/resume"
-          element={<ResumeBuilder />}
-        />
-
-        <Route
-          path="/resume-history"
-          element={<ResumeHistory />}
-        />
-
-        <Route
-          path="/resume/:id"
-          element={<ViewResume />}
-        />
-
-        <Route
-          path="/interview"
-          element={<MockInterview />}
-        />
-
-        <Route
-          path="/interview-history"
-          element={<InterviewHistory />}
-        />
-
-        <Route
-          path="/job-match"
-          element={<JobMatch />}
-        />
-        <Route
-          path="/cover-letter"
-          element={<CoverLetter />}
-        />
-        <Route
-          path="/virtual-lab"
-          element={<VirtualLab />}
-        />
-        <Route
-
-          path="/virtual-lab/robotics"
-
-          element={<RoboticsLab />}
-
-        />
-
       </Routes>
-
     </BrowserRouter>
   );
 }

@@ -1,19 +1,21 @@
 function ProgressBar({
 
-    value
+    value,
+    className = ""
 
 }) {
+    const safeValue = Math.max(0, Math.min(Number(value) || 0, 100));
 
     return (
 
-        <div className="w-full bg-slate-800 rounded-full h-4">
+        <div className={`h-4 w-full overflow-hidden rounded-full bg-slate-800/90 ring-1 ring-white/10 ${className}`}>
 
             <div
 
-                className="bg-violet-500 h-4 rounded-full transition-all duration-500"
+                className="h-full rounded-full bg-gradient-to-r from-violet-500 via-blue-500 to-cyan-300 shadow-[0_0_18px_rgba(34,211,238,0.35)] transition-all duration-700"
 
                 style={{
-                    width: `${value}%`
+                    width: `${safeValue}%`
                 }}
 
             />

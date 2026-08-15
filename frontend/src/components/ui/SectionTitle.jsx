@@ -9,7 +9,7 @@ function SectionTitle({
 
         <div className="mb-8">
 
-            <h2 className="text-4xl font-bold">
+            <h2 className="text-3xl font-bold text-white md:text-4xl">
 
                 {title}
 
@@ -19,7 +19,7 @@ function SectionTitle({
 
                 subtitle && (
 
-                    <p className="text-slate-400 mt-2">
+                    <p className="mt-3 max-w-3xl text-slate-300">
 
                         {subtitle}
 

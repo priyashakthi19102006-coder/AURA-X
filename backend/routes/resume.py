@@ -10,10 +10,10 @@ from services.resume_database_service import (
     delete_resume,
 )
 from services.resume_service import extract_resume_text
-from services.ai_service import analyze_resume
 from flask import send_file
 from services.pdf_service import create_resume_report
 from services.ai_service import (
+    AIServiceError,
     analyze_resume,
     optimize_resume,
 )
@@ -84,7 +84,26 @@ def upload_resume():
 
     resume_text = extract_resume_text(file_path)
 
-    analysis = analyze_resume(resume_text)
+    try:
+        analysis = analyze_resume(resume_text)
+    except AIServiceError as error:
+        return jsonify({
+            "success": False,
+            "message": (
+                "Resume analysis could not be completed. "
+                "Please check the AI service configuration and try again."
+            ),
+            "details": str(error)
+        }), 503
+    except Exception as error:
+        return jsonify({
+            "success": False,
+            "message": (
+                "Resume analysis could not reach the AI service. "
+                "Please make sure the local AI service is running and try again."
+            ),
+            "details": str(error)
+        }), 503
 
     try:
         analysis_data = json.loads(analysis)
@@ -212,7 +231,7 @@ def download_resume_report(resume_id):
 @resume.route("/resume/optimize", methods=["POST"])
 def optimize_uploaded_resume():
 
-    data = request.get_json()
+    data = request.get_json() or {}
 
     resume_text = data.get("resume_text")
 
@@ -223,15 +242,39 @@ def optimize_uploaded_resume():
             "message": "Resume text is required."
         }), 400
 
-    result = optimize_resume(resume_text)
-
-    optimized_analysis = analyze_resume(
-        result["optimized_resume"]
-    )
+    try:
+        result = optimize_resume(resume_text)
+        optimized_analysis = json.loads(
+            analyze_resume(result["optimized_resume"])
+        )
+    except AIServiceError as error:
+        return jsonify({
+            "success": False,
+            "message": (
+                "Resume optimization could not be completed. "
+                "Please check the AI service configuration and try again."
+            ),
+            "details": str(error)
+        }), 503
+    except Exception as error:
+        return jsonify({
+            "success": False,
+            "message": (
+                "Resume optimization could not reach the AI service. "
+                "Please make sure the local AI service is running and try again."
+            ),
+            "details": str(error)
+        }), 503
 
     return jsonify({
         "success": True,
         "optimized_resume": result["optimized_resume"],
         "improvements": result["improvements"],
-        "optimized_analysis": optimized_analysis
+        "optimized_analysis": optimized_analysis,
+        "keyword_analysis": result.get("keyword_analysis", []),
+        "missing_keywords": result.get("missing_keywords", []),
+        "formatting_issues": result.get("formatting_issues", []),
+        "section_recommendations": result.get("section_recommendations", []),
+        "bullet_suggestions": result.get("bullet_suggestions", []),
+        "skills_recommendations": result.get("skills_recommendations", []),
     })

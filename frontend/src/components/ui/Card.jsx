@@ -2,27 +2,30 @@ function Card({
 
     children,
     className = "",
+    as: Component = "div",
     ...props
 
 }) {
 
     return (
 
-        <div
+        <Component
 
             {...props}
 
             className={`
-                bg-slate-900
-                rounded-3xl
+                aura-card
+                bg-slate-900/85
+                rounded-2xl
                 p-8
                 shadow-lg
                 border
-                border-slate-800
-                hover:border-violet-500
-                hover:shadow-violet-500/20
+                border-white/10
+                hover:border-cyan-300/40
+                hover:shadow-cyan-500/10
                 transition-all
                 duration-300
+                motion-reduce:transform-none
                 ${className}
             `}
 
@@ -30,7 +33,7 @@ function Card({
 
             {children}
 
-        </div>
+        </Component>
 
     );
 

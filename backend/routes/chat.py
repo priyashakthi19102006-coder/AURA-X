@@ -1,6 +1,8 @@
 from flask import Blueprint, request, jsonify
+from utils.prompt_builder import build_lab_prompt
 
 from services.ai_service import (
+    generate_experiment_reply,
     generate_reply,
     generate_title,
 )
@@ -145,25 +147,39 @@ def ai_chat():
 
     conversation_id = data.get("conversation_id")
     user_id = data.get("user_id")
-    message = data.get("message", "").strip()
+    message = data.get("message", "")
+    context = data.get("context", {})
+    history = data.get("history", [])
 
-    if not conversation_id:
-        return jsonify({
-            "success": False,
-            "message": "Conversation ID is required."
-        }), 400
-
-    if not message:
+    if not message.strip():
         return jsonify({
             "success": False,
             "message": "Message cannot be empty."
         }), 400
 
+    if not conversation_id:
+        question = data.get("message", "")
+        prompt = build_lab_prompt(
+            context,
+            history,
+            question
+        )
+
+        reply = generate_experiment_reply(
+            prompt
+        )
+
+        return jsonify({
+            "success": True,
+            "reply": reply,
+            "response": reply
+        })
+
     # Save user's message
     save_message(
         conversation_id,
         "user",
-        message
+        message.strip()
     )
 
     # Rename "New Chat" automatically
@@ -183,7 +199,7 @@ def ai_chat():
         and current_conversation[1] == "New Chat"
     ):
 
-        title = generate_title(message)
+        title = generate_title(message.strip())
 
         update_conversation_title(
             conversation_id,

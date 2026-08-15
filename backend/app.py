@@ -12,6 +12,9 @@ from database.database import (
     create_learning_progress_table,
     create_quiz_tables,
     create_playground_tables,
+    create_dbms_lab_security_tables,
+    create_virtual_lab_instructor_tables,
+    create_viva_attempts_table,
 )
 from routes.chat import chat
 from routes.auth import auth
@@ -24,8 +27,20 @@ from routes.roadmap import roadmap
 from routes.learning_progress import learning_progress
 from routes.quiz import quiz
 from routes.playground import playground
+from routes.virtual_lab import virtual_lab
 
 app = Flask(__name__)
+
+CORS(
+    app,
+    resources={
+        r"/*": {
+            "origins": [
+                "http://localhost:5173"
+            ]
+        }
+    }
+)
 
 create_users_table()
 create_chat_table()
@@ -37,10 +52,9 @@ create_learning_roadmaps_table()
 create_learning_progress_table()
 create_quiz_tables()
 create_playground_tables()
- 
-
-
-CORS(app)
+create_viva_attempts_table()
+create_virtual_lab_instructor_tables()
+create_dbms_lab_security_tables()
 app.register_blueprint(auth)
 app.register_blueprint(playground, url_prefix="/playground")
 app.register_blueprint(chat)
@@ -62,6 +76,7 @@ app.register_blueprint(
     quiz,
     url_prefix="/quiz"
 )
+app.register_blueprint(virtual_lab)
 
 
 @app.route("/")

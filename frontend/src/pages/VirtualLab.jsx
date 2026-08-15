@@ -1,375 +1,183 @@
-import React from "react";
+import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import HeroBanner from "../components/virtualLab/HeroBanner";
+import SearchBar from "../components/virtualLab/SearchBar";
+import DepartmentCard from "../components/virtualLab/DepartmentCard";
+import ProgressCard from "../components/virtualLab/ProgressCard";
+import Sidebar from "../components/Sidebar";
+import Topbar from "../components/Topbar";
+import Button from "../components/ui/Button";
+import Card from "../components/ui/Card";
+import ProgressBar from "../components/ui/ProgressBar";
+import departments from "../data/virtualLab/departments";
+import { allVirtualLabExperiments } from "../data/virtualLab/virtualLabCatalog";
+
 export default function VirtualLab() {
-    const navigate = useNavigate();
-    return (
-        <div className="min-h-screen bg-slate-900 text-white p-8">
+  const navigate = useNavigate();
+  const [query, setQuery] = useState("");
 
-            <div className="bg-gradient-to-r from-blue-700 to-purple-700 rounded-3xl p-10 shadow-xl">
+  const filteredDepartments = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
 
-                <h1 className="text-5xl font-bold">
+    if (!normalizedQuery) {
+      return departments;
+    }
 
-                    AURA Virtual Lab
+    return departments.filter((department) => {
+      const departmentMatches = [
+        department.title,
+        department.description,
+      ]
+        .join(" ")
+        .toLowerCase()
+        .includes(normalizedQuery);
+      const experimentMatches = allVirtualLabExperiments.some(
+        (experiment) =>
+          experiment.department === department.id &&
+          experiment.title.toLowerCase().includes(normalizedQuery)
+      );
 
-                </h1>
+      return departmentMatches || experimentMatches;
+    });
+  }, [query]);
 
-                <p className="text-lg mt-4 text-gray-200">
+  const recommendedExperiments = allVirtualLabExperiments.slice(0, 3);
+  const latestExperiments = allVirtualLabExperiments.slice(-3).reverse();
+  const totalExperiments = allVirtualLabExperiments.length;
 
-                    Interactive AI-powered engineering laboratories for practical learning.
+  return (
+    <div className="flex min-h-screen bg-slate-950 text-white">
+      <Sidebar />
+      <div className="min-w-0 flex-1">
+        <Topbar />
+        <main className="aura-page aura-surface-grid p-5 pt-8 md:p-10">
+          <HeroBanner
+            title="AURA X Virtual Lab"
+            subtitle="Practice real engineering experiments with AI-powered guidance, simulations, quizzes, viva, reports, and certificates."
+          />
 
+          <div className="mt-8">
+            <SearchBar
+              placeholder="Search departments or experiments..."
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+          </div>
+
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <Button variant="success" onClick={() => navigate("/virtual-lab/instructor")}>
+              Instructor Dashboard
+            </Button>
+            <Button variant="secondary" onClick={() => navigate("/virtual-lab/analytics")}>
+              Student Analytics
+            </Button>
+          </div>
+
+          <section className="mt-10">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2 className="text-2xl font-bold">Departments</h2>
+                <p className="mt-1 text-slate-400">
+                  {departments.length} departments, {totalExperiments} structured experiments.
                 </p>
-
-                <div className="grid grid-cols-3 gap-6 mt-10">
-
-                    <div className="bg-white/10 rounded-2xl p-6">
-
-                        <h2 className="text-3xl font-bold">
-
-                            12
-
-                        </h2>
-
-                        <p>
-
-                            Departments
-
-                        </p>
-
-                    </div>
-
-                    <div className="bg-white/10 rounded-2xl p-6">
-
-                        <h2 className="text-3xl font-bold">
-
-                            250+
-
-                        </h2>
-
-                        <p>
-
-                            Experiments
-
-                        </p>
-
-                    </div>
-
-                    <div className="bg-white/10 rounded-2xl p-6">
-
-                        <h2 className="text-3xl font-bold">
-
-                            24/7
-
-                        </h2>
-
-                        <p>
-
-                            AI Assistant
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-                <div className="flex gap-6 mt-8">
-
-                    <button className="bg-white text-blue-700 px-6 py-3 rounded-xl font-bold">
-
-                        Explore Labs
-
-                    </button>
-
-                    <button className="bg-blue-900 px-6 py-3 rounded-xl font-bold">
-
-                        &#x25B6; Continue Practical
-
-                    </button>
-
-                </div>
-
+              </div>
             </div>
 
-            <div className="mt-8">
-
-                <input
-                    type="text"
-                    placeholder="Search Experiments..."
-                    className="w-full p-4 rounded-xl bg-slate-800"
+            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+              {filteredDepartments.map((department) => (
+                <DepartmentCard
+                  key={department.id}
+                  icon={department.icon}
+                  title={department.title}
+                  description={department.description}
+                  experiments={department.experiments}
+                  buttonColor={department.buttonColor}
+                  onClick={() => navigate(department.path)}
                 />
-
+              ))}
             </div>
+          </section>
 
-            <h2 className="text-2xl font-bold mt-10">
-                Categories
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-
-                {/* Robotics */}
-
-                <div className="bg-slate-800 hover:bg-slate-700 rounded-2xl p-6 shadow-lg transition">
-
-                    <h2 className="text-2xl font-bold">
-
-                        Robotics
-
-                    </h2>
-
-                    <p className="text-gray-400 mt-2">
-
-                        AI Powered Robotics Lab
-
-                    </p>
-
-                    <div className="mt-5 space-y-2 text-sm">
-
-                        <p> 32 Experiments</p>
-
-                        <p> AI Viva</p>
-
-                        <p> Auto Lab Report</p>
-
-                    </div>
-
-                    <button
-                        onClick={() => navigate("/virtual-lab/robotics")}
-                        className="mt-6 w-full bg-blue-600 hover:bg-blue-700 py-2 rounded-xl">
-
-                        Open Department
-
-                    </button>
-
+          <section className="mt-12">
+            <h2 className="text-3xl font-bold">Continue Practical</h2>
+            <Card className="mt-6 p-8">
+              <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                <div className="max-w-2xl">
+                  <p className="text-sm font-semibold uppercase tracking-[0.18em] text-cyan-300">
+                    Active lab
+                  </p>
+                  <h3 className="mt-2 text-2xl font-bold">{recommendedExperiments[1].title}</h3>
+                  <p className="mt-2 text-gray-300">Progress: 72%</p>
+                  <ProgressBar value={72} className="mt-5" />
                 </div>
-
-                {/* IoT */}
-
-                <div className="bg-slate-800 hover:bg-slate-700 rounded-2xl p-6 shadow-lg transition">
-
-                    <h2 className="text-2xl font-bold">
-
-                        Internet of Things
-
-                    </h2>
-
-                    <p className="text-gray-400 mt-2">
-
-                        Arduino  ESP32  Raspberry Pi
-
-                    </p>
-
-                    <div className="mt-5 space-y-2 text-sm">
-
-                        <p> 28 Experiments</p>
-
-                        <p> Sensor Simulation</p>
-
-                        <p>AI Evaluation</p>
-
-                    </div>
-
-                    <button
-                        onClick={() => navigate("/virtual-lab/iot")}
-                        className="mt-6 w-full bg-green-600 hover:bg-green-700 py-2 rounded-xl">
-
-                        Open Department
-
-                    </button>
-
-                </div>
-
-                {/* Programming */}
-
-                <div className="bg-slate-800 hover:bg-slate-700 rounded-2xl p-6 shadow-lg transition">
-
-                    <h2 className="text-2xl font-bold">
-
-                        Programming
-
-                    </h2>
-
-                    <p className="text-gray-400 mt-2">
-
-                        Python  C  Java  DSA
-
-                    </p>
-
-                    <div className="mt-5 space-y-2 text-sm">
-
-                        <p> Coding Playground</p>
-
-                        <p> AI Code Review</p>
-
-                        <p> Coding Challenges</p>
-
-                    </div>
-
-                    <button
-                        onClick={() => navigate("/virtual-lab/programming")}
-                        className="mt-6 w-full bg-purple-600 hover:bg-purple-700 py-2 rounded-xl">
-
-                        Open Department
-
-                    </button>
-
-                </div>
-
-                {/* AI */}
-
-                <div className="bg-slate-800 hover:bg-slate-700 rounded-2xl p-6 shadow-lg transition">
-
-                    <h2 className="text-2xl font-bold">
-
-                        AI Artificial Intelligence
-
-                    </h2>
-
-                    <p className="text-gray-400 mt-2">
-
-                        Machine Learning & Deep Learning
-
-                    </p>
-
-                    <div className="mt-5 space-y-2 text-sm">
-
-                        <p> 25 Experiments</p>
-
-                        <p> Model Training</p>
-
-                        <p> AI Evaluation</p>
-
-                    </div>
-
-                    <button
-                        onClick={() => navigate("/virtual-lab/ai")}
-                        className="mt-6 w-full bg-pink-600 hover:bg-pink-700 py-2 rounded-xl">
-
-                        Open Department
-
-                    </button>
-
-                </div>
-
-                {/* DBMS */}
-
-                <div className="bg-slate-800 hover:bg-slate-700 rounded-2xl p-6 shadow-lg transition">
-
-                    <h2 className="text-2xl font-bold">
-
-                        Database Systems
-
-                    </h2>
-
-                    <p className="text-gray-400 mt-2">
-
-                        SQL & Database Experiments
-
-                    </p>
-
-                    <div className="mt-5 space-y-2 text-sm">
-
-                        <p> SQL Playground</p>
-
-                        <p> Query Practice</p>
-
-                        <p> Result Analysis</p>
-
-                    </div>
-
-                    <button
-                        onClick={() => navigate("/virtual-lab/dbms")}
-                        className="mt-6 w-full bg-orange-600 hover:bg-orange-700 py-2 rounded-xl">
-
-                        Open Department
-
-                    </button>
-
-                </div>
-
-                {/* Networks */}
-
-                <div className="bg-slate-800 hover:bg-slate-700 rounded-2xl p-6 shadow-lg transition">
-
-                    <h2 className="text-2xl font-bold">
-
-                        Computer Networks
-
-                    </h2>
-
-                    <p className="text-gray-400 mt-2">
-
-                        Networking Simulation Lab
-
-                    </p>
-
-                    <div className="mt-5 space-y-2 text-sm">
-
-                        <p> Packet Tracing</p>
-
-                        <p> Routing Practice</p>
-
-                        <p> Network Analysis</p>
-
-                    </div>
-
-                    <button
-
-                        onClick={() => navigate("/virtual-lab/networks")}
-
-                        className="mt-6 w-full bg-blue-600 hover:bg-blue-700 py-2 rounded-xl"
-
-                    >
-
-                        Open Department
-
-                    </button>
-
-                </div>
-
+                <Button
+                  onClick={() =>
+                    navigate(
+                      `/virtual-lab/experiment/${recommendedExperiments[1].department}/${recommendedExperiments[1].id}`
+                    )
+                  }
+                >
+                  Continue Experiment
+                </Button>
+              </div>
+            </Card>
+          </section>
+
+          <section className="mt-12">
+            <h2 className="text-3xl font-bold">Your Progress</h2>
+            <div className="mt-6 grid grid-cols-2 gap-6 md:grid-cols-4">
+              <ProgressCard title="Completed Labs" value="15" />
+              <ProgressCard title="Average Score" value="91%" />
+              <ProgressCard title="Certificates" value="6" />
+              <ProgressCard title="Hours Practiced" value="48" />
             </div>
+          </section>
 
-            <div className="mt-12">
-                <h2 className="text-3xl font-bold">&#x25B6; Continue Practical</h2>
-                <div className="mt-6 rounded-3xl bg-gradient-to-r from-indigo-700 to-blue-700 p-8">
-                    <h3 className="text-2xl font-bold">Servo Motor Speed Control</h3>
-                    <p className="mt-2 text-gray-200">Progress: 72%</p>
-                    <div className="mt-5 h-3 w-full rounded-full bg-gray-700">
-                        <div className="h-3 rounded-full bg-green-400" style={{ width: "72%" }} />
-                    </div>
-                    <button className="mt-6 rounded-xl bg-white px-6 py-3 font-bold text-black">Continue Experiment</button>
-                </div>
+          <section className="mt-12">
+            <h2 className="text-3xl font-bold">Recommended Experiments</h2>
+            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+              {recommendedExperiments.map((experiment) => (
+                <Card key={experiment.id} className="p-6">
+                  <h3 className="text-xl font-bold">{experiment.title}</h3>
+                  <p className="mt-2 text-gray-400">
+                    {experiment.level} - {experiment.duration}
+                  </p>
+                  <Button
+                    onClick={() =>
+                      navigate(`/virtual-lab/experiment/${experiment.department}/${experiment.id}`)
+                    }
+                    className="mt-5"
+                  >
+                    Start
+                  </Button>
+                </Card>
+              ))}
             </div>
+          </section>
 
-            {/* Progress */}
-            <div className="mt-12">
-                <h2 className="text-3xl font-bold">&#x1F4CA; Your Progress</h2>
-                <div className="mt-6 grid grid-cols-2 gap-6 md:grid-cols-4">
-                    <div className="rounded-2xl bg-slate-800 p-6 text-center"><h3 className="text-4xl font-bold">15</h3><p>Completed Labs</p></div>
-                    <div className="rounded-2xl bg-slate-800 p-6 text-center"><h3 className="text-4xl font-bold">91%</h3><p>Average Score</p></div>
-                    <div className="rounded-2xl bg-slate-800 p-6 text-center"><h3 className="text-4xl font-bold">6</h3><p>Certificates</p></div>
-                    <div className="rounded-2xl bg-slate-800 p-6 text-center"><h3 className="text-4xl font-bold">48</h3><p>Hours Practiced</p></div>
-                </div>
+          <section className="mb-16 mt-12">
+            <h2 className="text-3xl font-bold">Latest Experiments</h2>
+            <div className="mt-6 space-y-4">
+              {latestExperiments.map((experiment) => (
+                <Card
+                  key={experiment.id}
+                  className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <span className="font-semibold">{experiment.title}</span>
+                  <Button
+                    variant="secondary"
+                    onClick={() =>
+                      navigate(`/virtual-lab/experiment/${experiment.department}/${experiment.id}`)
+                    }
+                  >
+                    Open
+                  </Button>
+                </Card>
+              ))}
             </div>
-
-            {/* Recommended */}
-            <div className="mt-12">
-                <h2 className="text-3xl font-bold">&#x1F525; Recommended Experiments</h2>
-                <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
-                    <div className="rounded-2xl bg-slate-800 p-6"><h3 className="text-xl font-bold">Arduino LED Blink</h3><p className="text-gray-400">Easy &bull; 20 mins</p><button className="mt-5 rounded-xl bg-blue-600 px-4 py-2">Start</button></div>
-                    <div className="rounded-2xl bg-slate-800 p-6"><h3 className="text-xl font-bold">ESP32 WiFi</h3><p className="text-gray-400">Medium &bull; 35 mins</p><button className="mt-5 rounded-xl bg-green-600 px-4 py-2">Start</button></div>
-                    <div className="rounded-2xl bg-slate-800 p-6"><h3 className="text-xl font-bold">Object Detection</h3><p className="text-gray-400">Hard &bull; 60 mins</p><button className="mt-5 rounded-xl bg-purple-600 px-4 py-2">Start</button></div>
-                </div>
-            </div>
-
-            {/* Latest */}
-            <div className="mt-12 mb-16">
-                <h2 className="text-3xl font-bold">&#x1F3C6; Latest Experiments</h2>
-                <div className="mt-6 space-y-4">
-                    <div className="flex justify-between rounded-xl bg-slate-800 p-5"><span>Robotics Arm Simulation</span><button className="rounded-lg bg-blue-600 px-4 py-2">Open</button></div>
-                    <div className="flex justify-between rounded-xl bg-slate-800 p-5"><span>Smart Traffic IoT</span><button className="rounded-lg bg-blue-600 px-4 py-2">Open</button></div>
-                    <div className="flex justify-between rounded-xl bg-slate-800 p-5"><span>CNN Image Classification</span><button className="rounded-lg bg-blue-600 px-4 py-2">Open</button></div>
-                </div>
-            </div>
-
-        </div>
-    );
+          </section>
+        </main>
+      </div>
+    </div>
+  );
 }
