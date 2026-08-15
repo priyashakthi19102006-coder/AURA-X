@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { playSound } from "../services/soundManager";
 
@@ -10,6 +10,11 @@ const navItems = [
   { label: "Resume Builder", icon: "CV", to: "/resume" },
   { label: "Mock Interview", icon: "MI", to: "/interview" },
   { label: "Learning Hub", icon: "LH", to: "/learning" },
+  { label: "AURA XP", icon: "XP", to: "/aura-xp" },
+  { label: "Aptitude Arena", icon: "AP", to: "/aptitude" },
+  { label: "Hackathon Hub", icon: "HH", to: "/hackathon" },
+  { label: "Project Scanner", icon: "PS", to: "/project-scanner" },
+  { label: "Study Buddy", icon: "SB", to: "/study-buddy" },
 ];
 
 function isActivePath(pathname, itemPath) {
@@ -56,12 +61,13 @@ function NavItem({ item, collapsed, onNavigate }) {
 
 export default function Sidebar() {
   const navigate = useNavigate();
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => {
+    if (typeof localStorage === "undefined") {
+      return false;
+    }
+    return localStorage.getItem(SIDEBAR_KEY) === "yes";
+  });
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    setCollapsed(localStorage.getItem(SIDEBAR_KEY) === "yes");
-  }, []);
 
   function toggleCollapsed() {
     const nextCollapsed = !collapsed;

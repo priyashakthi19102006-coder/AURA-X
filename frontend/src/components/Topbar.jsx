@@ -11,6 +11,11 @@ const routeTitles = {
   "/learning": "Learning Hub",
   "/job-match": "Job Match",
   "/virtual-lab": "Virtual Lab",
+  "/aura-xp": "AURA XP",
+  "/aptitude": "Aptitude Arena",
+  "/hackathon": "Hackathon Hub",
+  "/project-scanner": "Project Scanner",
+  "/study-buddy": "Study Buddy",
 };
 
 function getStoredUser() {

@@ -15,6 +15,7 @@ from database.database import (
     create_dbms_lab_security_tables,
     create_virtual_lab_instructor_tables,
     create_viva_attempts_table,
+    create_career_universe_tables,
 )
 from routes.chat import chat
 from routes.auth import auth
@@ -28,6 +29,7 @@ from routes.learning_progress import learning_progress
 from routes.quiz import quiz
 from routes.playground import playground
 from routes.virtual_lab import virtual_lab
+from routes.career_universe import career_universe
 
 app = Flask(__name__)
 
@@ -55,6 +57,7 @@ create_playground_tables()
 create_viva_attempts_table()
 create_virtual_lab_instructor_tables()
 create_dbms_lab_security_tables()
+create_career_universe_tables()
 app.register_blueprint(auth)
 app.register_blueprint(playground, url_prefix="/playground")
 app.register_blueprint(chat)
@@ -77,6 +80,7 @@ app.register_blueprint(
     url_prefix="/quiz"
 )
 app.register_blueprint(virtual_lab)
+app.register_blueprint(career_universe)
 
 
 @app.route("/")

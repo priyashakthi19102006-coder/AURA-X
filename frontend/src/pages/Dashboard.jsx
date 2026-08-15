@@ -8,6 +8,7 @@ import Button from "../components/ui/Button";
 import ProgressBar from "../components/ui/ProgressBar";
 import Loader from "../components/ui/Loader";
 import { playSound } from "../services/soundManager";
+import { fetchCareerSummary } from "../services/careerUniverse";
 
 function useCountUp(value, duration = 650) {
   const target = Number(value) || 0;
@@ -59,6 +60,7 @@ function Dashboard() {
     bestScore: null,
     attempts: 0,
   });
+  const [careerSummary, setCareerSummary] = useState(null);
 
   useEffect(() => {
     async function fetchStats() {
@@ -91,6 +93,8 @@ function Dashboard() {
             attempts: history.length,
           });
         }
+
+        setCareerSummary(await fetchCareerSummary(user.id));
       } catch (error) {
         console.log(error);
         playSound("error");
@@ -153,8 +157,89 @@ function Dashboard() {
         description: "Generate professional cover letters",
         path: "/cover-letter",
       },
+      {
+        icon: "XP",
+        accent: "xp",
+        title: "AURA XP",
+        description: "Level up with persistent progress",
+        path: "/aura-xp",
+      },
+      {
+        icon: "AP",
+        accent: "aptitude",
+        title: "Aptitude Arena",
+        description: "Practice placement questions",
+        path: "/aptitude",
+      },
+      {
+        icon: "HH",
+        accent: "hackathon",
+        title: "Hackathon Hub",
+        description: "Build teams and prep projects",
+        path: "/hackathon",
+      },
+      {
+        icon: "PS",
+        accent: "scanner",
+        title: "Project Scanner",
+        description: "Check project credibility",
+        path: "/project-scanner",
+      },
+      {
+        icon: "SB",
+        accent: "buddy",
+        title: "Study Buddy",
+        description: "Find compatible learning partners",
+        path: "/study-buddy",
+      },
     ],
     []
+  );
+
+  const careerUniverseCards = useMemo(
+    () => [
+      {
+        title: "AURA XP",
+        value: `Level ${careerSummary?.xp?.level || 1}`,
+        detail: `${careerSummary?.xp?.xp || 0} XP`,
+        path: "/aura-xp",
+        accent: "xp",
+        icon: "XP",
+      },
+      {
+        title: "Aptitude",
+        value: `${careerSummary?.aptitude?.accuracy || 0}%`,
+        detail: `${careerSummary?.aptitude?.questions_solved || 0} questions solved`,
+        path: "/aptitude",
+        accent: "aptitude",
+        icon: "AP",
+      },
+      {
+        title: "Hackathon",
+        value: careerSummary?.hackathon?.active_projects || 0,
+        detail: `${careerSummary?.hackathon?.matches || 0} teammate matches`,
+        path: "/hackathon",
+        accent: "hackathon",
+        icon: "HH",
+      },
+      {
+        title: "Credibility",
+        value: `${careerSummary?.project_scanner?.best_score || 0}/100`,
+        detail: `${careerSummary?.project_scanner?.scan_count || 0} scans`,
+        path: "/project-scanner",
+        accent: "scanner",
+        icon: "PS",
+      },
+      {
+        title: "Study Buddy",
+        value: careerSummary?.study_buddy?.matches || 0,
+        detail: "compatible buddies",
+        path: "/study-buddy",
+        accent: "buddy",
+        icon: "SB",
+      },
+    ],
+    [careerSummary]
   );
 
   return (
@@ -228,6 +313,27 @@ function Dashboard() {
                   <Button onClick={() => navigate("/quiz")}>Continue Quiz</Button>
                 </div>
               </Card>
+
+              <section className="mt-14">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <h2 className="text-3xl font-bold">AURA X Career Universe</h2>
+                    <p className="mt-2 text-slate-400">
+                      Live progress from your learning, building, proving, and connection tools.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-5">
+                  {careerUniverseCards.map((card) => (
+                    <CareerUniverseCard
+                      key={card.path}
+                      {...card}
+                      onClick={() => navigate(card.path)}
+                    />
+                  ))}
+                </div>
+              </section>
 
               <section className="mt-14">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
@@ -338,12 +444,39 @@ function FeatureCard({ icon, accent, title, description, onClick }) {
           {accent === "match" && <span className="quick-action-ring" />}
         </span>
         <span className="text-sm font-bold text-cyan-300 transition-transform duration-300 group-hover:translate-x-1">
-          Open →
+          Open -&gt;
         </span>
       </div>
 
       <h3 className="mt-5 text-2xl font-bold">{title}</h3>
       <p className="mt-3 text-slate-400">{description}</p>
+    </Card>
+  );
+}
+
+function CareerUniverseCard({ icon, accent, title, value, detail, onClick }) {
+  return (
+    <Card
+      as="button"
+      type="button"
+      onClick={() => {
+        playSound("navigate");
+        onClick?.();
+      }}
+      className={`quick-action-card quick-action-${accent} group min-h-44 cursor-pointer overflow-hidden p-5 text-left active:scale-[0.98]`}
+    >
+      <span className="quick-action-edge" aria-hidden="true" />
+      <div className="flex items-start justify-between gap-3">
+        <span className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.08] text-xs font-black text-cyan-100">
+          {icon}
+        </span>
+        <span className="text-sm font-bold text-cyan-300 transition-transform duration-300 group-hover:translate-x-1">
+          Open →
+        </span>
+      </div>
+      <h3 className="mt-5 text-lg font-bold">{title}</h3>
+      <p className="mt-2 text-3xl font-black text-white">{value}</p>
+      <p className="mt-2 text-sm text-slate-400">{detail}</p>
     </Card>
   );
 }

@@ -22,6 +22,7 @@ import ExperimentWorkspace from "./pages/virtualLab/ExperimentWorkspace";
 import InstructorDashboard from "./pages/virtualLab/InstructorDashboard";
 import StudentAnalytics from "./pages/virtualLab/StudentAnalytics";
 import CertificateVerification from "./pages/virtualLab/CertificateVerification";
+import CareerUniverse from "./pages/CareerUniverse";
 
 function App() {
   return (
@@ -62,6 +63,11 @@ function App() {
         <Route path="/job-match" element={<JobMatch />} />
         <Route path="/cover-letter" element={<CoverLetter />} />
         <Route path="/virtual-lab" element={<VirtualLab />} />
+        <Route path="/aura-xp" element={<CareerUniverse mode="xp" />} />
+        <Route path="/aptitude" element={<CareerUniverse mode="aptitude" />} />
+        <Route path="/hackathon" element={<CareerUniverse mode="hackathon" />} />
+        <Route path="/project-scanner" element={<CareerUniverse mode="scanner" />} />
+        <Route path="/study-buddy" element={<CareerUniverse mode="study" />} />
         <Route path="/virtual-lab/instructor" element={<InstructorDashboard />} />
         <Route path="/virtual-lab/analytics" element={<StudentAnalytics />} />
         <Route path="/virtual-lab/:department" element={<DepartmentExperiments />} />

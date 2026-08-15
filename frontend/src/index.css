@@ -212,6 +212,37 @@ textarea:focus-visible {
   --quick-glow: rgba(45, 212, 191, 0.22);
 }
 
+.quick-action-xp,
+.quick-action-aptitude,
+.quick-action-hackathon,
+.quick-action-scanner,
+.quick-action-buddy {
+  --quick-from: rgba(124, 58, 237, 0.84);
+  --quick-to: rgba(34, 211, 238, 0.7);
+  --quick-shadow: rgba(34, 211, 238, 0.18);
+  --quick-glow: rgba(167, 139, 250, 0.18);
+}
+
+.quick-action-aptitude {
+  --quick-from: rgba(37, 99, 235, 0.84);
+  --quick-to: rgba(45, 212, 191, 0.68);
+}
+
+.quick-action-hackathon {
+  --quick-from: rgba(168, 85, 247, 0.84);
+  --quick-to: rgba(245, 158, 11, 0.64);
+}
+
+.quick-action-scanner {
+  --quick-from: rgba(14, 165, 233, 0.84);
+  --quick-to: rgba(99, 102, 241, 0.7);
+}
+
+.quick-action-buddy {
+  --quick-from: rgba(16, 185, 129, 0.78);
+  --quick-to: rgba(59, 130, 246, 0.68);
+}
+
 .quick-action-bubble,
 .quick-action-wave,
 .quick-action-ring {

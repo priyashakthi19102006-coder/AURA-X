@@ -518,6 +518,177 @@ def create_dbms_lab_security_tables():
     connection.close()
 
 
+def create_career_universe_tables():
+    connection = create_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS aura_xp_profiles(
+            user_id INTEGER PRIMARY KEY,
+            xp INTEGER DEFAULT 0,
+            level INTEGER DEFAULT 1,
+            streak INTEGER DEFAULT 0,
+            last_activity_date TEXT,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY(user_id) REFERENCES users(id)
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS aura_xp_transactions(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            activity_type TEXT NOT NULL,
+            description TEXT,
+            xp INTEGER NOT NULL,
+            metadata_json TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY(user_id) REFERENCES users(id)
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS aura_achievements(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            code TEXT NOT NULL,
+            title TEXT NOT NULL,
+            description TEXT,
+            unlocked_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE(user_id, code),
+            FOREIGN KEY(user_id) REFERENCES users(id)
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS aptitude_questions(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            topic TEXT NOT NULL,
+            difficulty TEXT NOT NULL,
+            question TEXT NOT NULL,
+            options_json TEXT NOT NULL,
+            answer_index INTEGER NOT NULL,
+            explanation TEXT NOT NULL
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS aptitude_attempts(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            topic TEXT NOT NULL,
+            difficulty TEXT NOT NULL,
+            score INTEGER NOT NULL,
+            total INTEGER NOT NULL,
+            accuracy REAL NOT NULL,
+            xp_awarded INTEGER NOT NULL,
+            answers_json TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY(user_id) REFERENCES users(id)
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS hackathon_profiles(
+            user_id INTEGER PRIMARY KEY,
+            name TEXT,
+            college TEXT,
+            skills_json TEXT,
+            languages_json TEXT,
+            preferred_role TEXT,
+            experience_level TEXT,
+            availability TEXT,
+            interests_json TEXT,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY(user_id) REFERENCES users(id)
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS hackathon_projects(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            title TEXT NOT NULL,
+            problem_statement TEXT,
+            stage TEXT DEFAULT 'Idea',
+            progress INTEGER DEFAULT 0,
+            checklist_json TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY(user_id) REFERENCES users(id)
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS project_credibility_scans(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            title TEXT NOT NULL,
+            payload_json TEXT NOT NULL,
+            result_json TEXT NOT NULL,
+            score INTEGER NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY(user_id) REFERENCES users(id)
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS study_profiles(
+            user_id INTEGER PRIMARY KEY,
+            subjects_json TEXT,
+            skills_json TEXT,
+            goals_json TEXT,
+            study_time TEXT,
+            learning_style TEXT,
+            current_level TEXT,
+            target_level TEXT,
+            college TEXT,
+            language TEXT,
+            preference TEXT,
+            availability TEXT,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY(user_id) REFERENCES users(id)
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS study_connections(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            requester_id INTEGER NOT NULL,
+            receiver_id INTEGER NOT NULL,
+            status TEXT NOT NULL DEFAULT 'pending',
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE(requester_id, receiver_id),
+            FOREIGN KEY(requester_id) REFERENCES users(id),
+            FOREIGN KEY(receiver_id) REFERENCES users(id)
+        )
+    """)
+
+    cursor.execute("SELECT COUNT(*) FROM aptitude_questions")
+    if cursor.fetchone()[0] == 0:
+        seed_questions = [
+            ("Percentages", "Easy", "A value increases from 80 to 100. What is the percentage increase?", '["20%","25%","30%","40%"]', 1, "The increase is 20. 20/80 x 100 = 25%."),
+            ("Profit & Loss", "Easy", "A book is bought for 200 and sold for 250. Find the profit percentage.", '["20%","25%","30%","50%"]', 1, "Profit is 50. 50/200 x 100 = 25%."),
+            ("Time & Work", "Medium", "A can finish a task in 12 days and B in 18 days. How many days together?", '["6.2","7.2","8.4","9"]', 1, "Combined rate is 1/12 + 1/18 = 5/36, so time is 36/5 = 7.2 days."),
+            ("Probability", "Medium", "One card is drawn from a standard deck. Probability of a king?", '["1/13","1/26","4/13","1/4"]', 0, "There are 4 kings in 52 cards, so 4/52 = 1/13."),
+            ("Logical Reasoning", "Easy", "Find the next term: 2, 6, 12, 20, 30, ?", '["36","40","42","44"]', 2, "Differences are 4, 6, 8, 10, so next difference is 12."),
+            ("Number Systems", "Hard", "How many integers from 1 to 100 are divisible by 3 or 5?", '["47","46","45","44"]', 0, "Multiples: floor(100/3)+floor(100/5)-floor(100/15)=33+20-6=47."),
+            ("Ratios", "Easy", "If A:B = 3:5 and B:C = 10:7, find A:C.", '["3:7","6:7","9:14","15:7"]', 1, "Scale A:B to 6:10, so A:B:C = 6:10:7."),
+            ("Averages", "Medium", "Average of five numbers is 24. If one number 30 is removed, new average?", '["21.5","22.5","23","24"]', 1, "Total is 120. Removing 30 leaves 90 across 4 numbers, average 22.5."),
+        ]
+        cursor.executemany(
+            """
+            INSERT INTO aptitude_questions(topic, difficulty, question, options_json, answer_index, explanation)
+            VALUES(?,?,?,?,?,?)
+            """,
+            seed_questions
+        )
+
+    connection.commit()
+    connection.close()
+
+
 def save_virtual_lab_quiz_attempt(
     user_id,
     experiment_id,
